@@ -13,7 +13,7 @@ MCP-сервер для **Kibana APM** в Cursor и Claude Code: сервисы,
   "mcpServers": {
     "kibana": {
       "command": "npx",
-      "args": ["-y", "github:CynepHy6/mcp-kibana#semver:^1"],
+      "args": ["-y", "@cynephy6/mcp-kibana@^1"],
       "env": {
         "KIBANA_BASE_URL": "https://kibana.example.com",
         "KIBANA_API_KEY": "your_api_key"
@@ -36,6 +36,10 @@ MCP-сервер для **Kibana APM** в Cursor и Claude Code: сервисы,
 
 ### Версия в `args`
 
+`@cynephy6/mcp-kibana@^1` выбирает версию из npm в пределах v1. Для фиксации используйте `@cynephy6/mcp-kibana@1.1.0`.
+
+#### Установка из GitHub
+
 `npx` скачивает пакет из GitHub по адресу `github:CynepHy6/mcp-kibana`. Суффикс после `#` выбирает, **какую версию** установить:
 
 - каждый релиз помечен git-тегом вида `v1.0.0` (история — в [CHANGELOG.md](CHANGELOG.md));
@@ -43,7 +47,7 @@ MCP-сервер для **Kibana APM** в Cursor и Claude Code: сервисы,
 
 | Ref | Пример `args` | Когда использовать |
 |-----|---------------|-------------------|
-| диапазон `v1.x` | `["-y", "github:CynepHy6/mcp-kibana#semver:^1"]` | по умолчанию; при старте MCP подтягивает максимальный git-тег `v1.x` |
+| диапазон `v1.x` | `["-y", "github:CynepHy6/mcp-kibana#semver:^1"]` | при старте MCP подтягивает максимальный git-тег `v1.x` |
 | конкретный тег | `["-y", "github:CynepHy6/mcp-kibana#v1.0.0"]` | зафиксировать версию |
 
 **Обновление:** с `#semver:^1` новый релиз `v1.x` обычно подтягивается при старте MCP — reload клиента чаще всего достаточно. С `#v1.0.0` версия зафиксирована: смените ref. Если не помогло — `npx clear-npx-cache` и снова reload MCP.

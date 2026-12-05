@@ -1,5 +1,5 @@
 {
-    "name": "mcp-kibana",
+    "name": "@cynephy6/mcp-kibana",
     "version": "1.1.0",
     "description": "MCP server for Kibana APM: services, transaction groups, error groups, trace samples and trace waterfall",
     "repository": {
@@ -27,6 +27,10 @@
         "build",
         "LICENSE"
     ],
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org"
+    },
     "keywords": [
         "mcp",
         "kibana",
